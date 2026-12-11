@@ -14,7 +14,7 @@ final class InstallmentMapperTests: XCTestCase {
         mapper.setValue("3|month|PROMO", into: &props, keys: keys)
         XCTAssertEqual(props[keys[2]], "PROMO")
         mapper.setValue("6|month|", into: &props, keys: keys)
-        XCTAssertEqual(props[keys[2]] ?? "", "")
+        XCTAssertNil(props[keys[2]])
     }
 
     func testTwoKeyInstallmentPlanDoesNotTrap() throws {
